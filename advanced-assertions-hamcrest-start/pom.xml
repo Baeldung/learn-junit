@@ -64,16 +64,16 @@
     <properties>
         <!-- non-dependencies -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <java.version>25</java.version>
+        <java.version>27</java.version>
 
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
 
-        <junit-jupiter.version>6.1.0</junit-jupiter.version>
+        <junit-jupiter.version>6.1.3</junit-jupiter.version>
         
-        <logback.version>1.5.31</logback.version>
+        <logback.version>1.6.10</logback.version>
 
         <maven-surefire.version>3.5.6</maven-surefire.version>
-        <hamcrest.version>2.2</hamcrest.version>
+        <hamcrest.version>3.0</hamcrest.version>
     </properties>
 </project>
