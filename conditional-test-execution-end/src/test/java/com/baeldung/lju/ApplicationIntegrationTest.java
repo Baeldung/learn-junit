@@ -6,7 +6,7 @@ import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.api.condition.JRE;
 import org.junit.jupiter.api.condition.OS;
 
-@EnabledOnJre(JRE.JAVA_25)
+@EnabledOnJre(JRE.JAVA_27)
 class ApplicationIntegrationTest {
 
     @Test
@@ -16,7 +16,7 @@ class ApplicationIntegrationTest {
     }
 
     @Test
-    @EnabledOnOs(value = OS.LINUX, architectures = "x86_64")
+    @EnabledOnOs(value = OS.LINUX, architectures = "amd64")
     void mainAppMethodIntegrationTestOnLinux() {
         LjuApp.main(new String[] { "OS_LINUX_TEST" });
     }
