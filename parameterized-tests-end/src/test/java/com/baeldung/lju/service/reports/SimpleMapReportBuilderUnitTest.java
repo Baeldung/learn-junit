@@ -16,7 +16,6 @@ import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.junit.platform.commons.util.StringUtils;
 
 import com.baeldung.lju.domain.model.TaskStatus;
 import com.baeldung.lju.domain.model.Worker;
@@ -53,7 +52,7 @@ class SimpleMapReportBuilderUnitTest {
     @ParameterizedTest
     @EnumSource(TaskStatus.class)
     void whenCheckingTaskStatuses_thenTheyAllHaveALabel(TaskStatus statuses) {
-        assertFalse(StringUtils.isBlank(statuses.getLabel()));
+        assertFalse(statuses.getLabel().isBlank());
     }
 
     @ParameterizedTest
