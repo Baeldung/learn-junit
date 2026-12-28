@@ -4,10 +4,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Optional;
+import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
 import com.baeldung.lju.domain.model.Campaign;
+import com.baeldung.lju.domain.model.Task;
 import com.baeldung.lju.domain.model.TaskStatus;
 import com.baeldung.lju.persistence.repository.CampaignRepository;
 import com.baeldung.lju.persistence.repository.impl.FakeCampaignRepository;
@@ -18,7 +20,12 @@ class CampaignServiceFakeRepoUnitTest {
     @Test
     void whenClosingACampaign_thenReturnCorrectData_usingFake() {
         // given
-        CampaignRepository repository = new FakeCampaignRepository(new Campaign("test-code", "test-name", "test-description"));
+        Campaign testCampaign = new Campaign("test-code", "test-name", "test-description");
+        Task openTask = new Task();
+        openTask.setStatus(TaskStatus.TO_DO);
+        testCampaign.setTasks(Set.of(openTask));
+
+        CampaignRepository repository = new FakeCampaignRepository(testCampaign);
         CampaignService service = new DefaultCampaignService(repository);
 
         // when

@@ -4,11 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Optional;
+import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 
 import com.baeldung.lju.domain.model.Campaign;
+import com.baeldung.lju.domain.model.Task;
 import com.baeldung.lju.domain.model.TaskStatus;
 import com.baeldung.lju.persistence.repository.CampaignRepository;
 import com.baeldung.lju.service.impl.DefaultCampaignService;
@@ -22,6 +24,10 @@ class CampaignServiceMockitoApiUnitTest {
         CampaignService service = new DefaultCampaignService(repository);
 
         Campaign testCampaign = new Campaign("test-code", "test-name", "test-description");
+        Task openTask = new Task();
+        openTask.setStatus(TaskStatus.TO_DO);
+        testCampaign.setTasks(Set.of(openTask));
+
         Mockito.when(repository.findById(1L))
             .thenReturn(Optional.of(testCampaign));
 
